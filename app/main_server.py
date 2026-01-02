@@ -211,6 +211,20 @@ def filter_data():
     
     return jsonify(filtered)
 
+# === CLEAR DATA ENDPOINT ===
+
+@app.route('/api/data/clear', methods=['DELETE'])
+def clear_data():
+    """Clear all stored leads data."""
+    try:
+        if os.path.exists(DATA_FILE):
+            with open(DATA_FILE, 'w', encoding='utf-8') as f:
+                json.dump([], f)
+        print("🗑️ All data cleared")
+        return jsonify({"status": "success", "message": "All data cleared"})
+    except Exception as e:
+        return jsonify({"status": "error", "message": str(e)}), 500
+
 def start_server():
     print(f"🌍 Starting Server on {Config.API_URL}")
     app.run(port=Config.SERVER_PORT, debug=True, use_reloader=False)
